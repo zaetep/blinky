@@ -1,5 +1,9 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+# replace STM32U5G9ZJTxQ with your chip as listed in `probe-rs chip list`
+runner = "probe-rs run --chip STM32U545RE"
+
 [build]
 target = "thumbv8m.main-none-eabi"
 
-[target.thumbv8m.main-none-eabi]
-rustflags = ["-C", "link-arg=-Tlink.x"]
+[env]
+DEFMT_LOG = "trace"
